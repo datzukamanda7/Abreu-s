@@ -1,111 +1,144 @@
-🏗️ Sistema de REURB
+# Abreu's — Sistema de Gerenciamento de Regularização Fundiária
 
-📋 Resumo do Projeto
-O Sistema de REURB foi desenvolvido para otimizar o processo de cadastramento de moradores em núcleos de regularização fundiária.
-O sistema permite que o coordenador gere um link de acesso para o cadastro, utilizado tanto no dia da coleta de dados quanto posteriormente por moradores que não participaram presencialmente.
+## Resumo
 
-🎯 Objetivo
-Garantir um processo de coleta de dados organizado, seguro e sem inconsistências, permitindo:
-Captura de fotos dos documentos necessários.
-Registro completo dos dados na ficha de cadastro.
-Validação automática para impedir a finalização com pendências.
-Qualificação imediata em uma lista por ordem alfabetica.
+O **Abreu's** é um sistema desenvolvido em Java com o objetivo de auxiliar no gerenciamento de informações relacionadas à Regularização Fundiária Urbana (REURB).
 
-🧩 Funcionalidades Principais
-Cadastro de moradores e núcleos.
-Upload e armazenamento de documentos com foto.
-Validação automática de pendências.
-Listas de qualificações imediatas.
-Geração de link de cadastro pelo coordenador.
-Controle de status e auditoria de cadastros.
+A aplicação permite organizar os dados de moradores e colaboradores, possibilitando o cadastro, a consulta, a atualização e a exclusão de informações. O projeto utiliza conceitos de Programação Orientada a Objetos e integração com banco de dados PostgreSQL por meio de JDBC.
 
-👩‍💻 Desenvolvedora
-Amanda Cristina Datzuk de Abreu
+## Requisitos Funcionais (novos nesta etapa)
 
-⚙️ Tecnologias Utilizadas
-Linguagens de Programação:	Java,
-Banco de Dados	PostgreSQL,
-Ferramentas	GitHub, Visual Paradigman, VS Code, Figma.
+- **RF01:** Permitir o cadastro de moradores, armazenando seus dados pessoais e sua situação cadastral.
+- **RF02:** Permitir o cadastro de colaboradores, armazenando seus dados pessoais e seu cargo.
+- **RF03:** Permitir a consulta e listagem dos moradores cadastrados.
+- **RF04:** Permitir a consulta e listagem dos colaboradores cadastrados.
+- **RF05:** Permitir a atualização dos dados dos moradores.
+- **RF06:** Permitir a atualização dos dados dos colaboradores.
+- **RF07:** Permitir a exclusão de moradores cadastrados.
+- **RF08:** Permitir a exclusão de colaboradores cadastrados.
+- **RF09:** Permitir a apresentação das informações de contato de moradores e colaboradores.
 
+## Requisitos Não Funcionais
 
-## 📊 Relatórios / Consultas Previstas
+- **RNF01:** O sistema deve ser desenvolvido utilizando a linguagem Java.
+- **RNF02:** O projeto deve utilizar os conceitos de Programação Orientada a Objetos.
+- **RNF03:** O sistema deve utilizar PostgreSQL para armazenamento dos dados.
+- **RNF04:** A comunicação entre Java e o banco de dados deve ser realizada por meio de JDBC.
+- **RNF05:** O projeto deve utilizar Maven para gerenciamento de dependências.
+- **RNF06:** O código deve apresentar organização, legibilidade e documentação por meio de JavaDoc.
+- **RNF07:** O sistema deve manter a integridade dos dados por meio de chaves primárias e estrangeiras no banco de dados.
 
-**Relatório 1 – Cadastros com Pendências de Documentos**  
-   Lista todos os cadastros com status **"Pendência documental"**, exibindo:  
-   - Nome do morador e cônjuge (se houver)  
-   - CPF  
-   - Endereço de residência  
-   - Núcleo urbano ao qual pertence  
-   - Data de cadastramento  
-   - Colaborador responsável pelo cadastro  
-   **Ordenação:** crescente pela data de cadastramento.  
+## Diagrama de Entidade-Relacionamento
 
----
- **Relatório 2 – Informação do Processo**  
-   Exibe o andamento do processo de REURB, considerando os seguintes status:  
-   - "Na instituição"  
-   - "Em execução de processo"  
-   - "Processo na prefeitura"  
-   - "Processo no cartório"  
-   - "Em emissão das matrículas"  
+O banco de dados do Abreu's é composto por três tabelas principais: `pessoa`, `morador` e `colaborador`.
 
-   Informações exibidas:  
-   - Nome do morador e cônjuge (se houver)
-   - CPF  
-   - Nome do núcleo  
-   - Área total em m²
-   - Quadra e Lote
-   - Status atual do processo  
-  
-   **Ordenação:** Exibição com link para redes.  
----
-**Relatório 3 – Documentos**  
-   Lista de qualificação mostrando:  
-   - Nome do morador
-   - Qualificação
-   - Documentos pendentes 
-   - Data de entrega  
-   - Nome do colaborador responsável pelo recebimento  
-   **Filtro:** apenas documentos entregues nos últimos **60 dias**.  
-    **Ordenação:** primeiro pelo nome do morador e depois pela data de entrega.  
----
-4. **Relatório 4 – Sumarização por Municipio**  
-   Para cada Municipio, apresenta: 
-   - Total de nucleos no municipio
-   - Total de cadastros realizados  
-   - Total de processos com status **"Finalizados"**  
-   - Total de processos com status **"Em andamento"**  
-   - Data do cadastro mais recente
-   -  Nome do colaborador responsável pelo municipio
-   **Ordenação:** decrescente pelo total de cadastros.
+A tabela `pessoa` armazena os dados pessoais compartilhados. As tabelas `morador` e `colaborador` armazenam informações específicas de cada tipo de cadastro, relacionando-se com a tabela `pessoa` por meio do campo `id_pessoa`.
 
-Relatório 1 (ORDER BY / WHERE): Listar
-todos os cadastros com status 'Pendente de
-Análise', apresentando o nome do morador, o
-CPF, o endereço do imóvel, o núcleo urbano
-ao qual pertence e a data de cadastramento.
-Ordenar pela data de cadastramento
-crescente.
-Relatório 2 (JOIN): Listar os cadastros de
-REURB com as informações do imóvel
-correspondente, exibindo o nome do morador,
-o CPF, o endereço completo, a área total em
-m², o tipo de construção e o status atual do
-processo. Exibir apenas cadastros com
-processo em andamento. Ordenar pelo nome
-do morador em ordem alfabética.
-Relatório 3 (JOIN): Listar os documentos
-entregues por cada cadastrado, exibindo o
-nome do morador, o tipo de documento, a data
-de entrega e o nome do servidor responsável
-pelo recebimento. Exibir apenas documentos
-entregues nos últimos 60 dias. Ordenar pelo
-nome do morador e, em seguida, pela data de
-entrega.
-Relatório 4 (Sumarização): Para cada núcleo
-urbano, apresentar o total de cadastros
-realizados, o total de processos com status
-'Aprovado', o total de processos com status
-'Pendente' e a data do cadastro mais recente.
-Ordenar pelo total de cadastros de forma
-decrescente
+```mermaid
+erDiagram
+    PESSOA ||--o| MORADOR : possui
+    PESSOA ||--o| COLABORADOR : possui
+
+    PESSOA {
+        int id PK
+        varchar nome
+        varchar cpf
+        varchar endereco
+        varchar email
+        varchar telefone
+    }
+
+    MORADOR {
+        int id_pessoa PK, FK
+        varchar situacao
+    }
+
+    COLABORADOR {
+        int id_pessoa PK, FK
+        varchar cargo
+    }
+```
+
+## Tecnologias utilizadas
+
+| Tecnologia | Utilização |
+|---|---|
+| Java 21 | Desenvolvimento da aplicação |
+| Maven | Gerenciamento do projeto e dependências |
+| PostgreSQL | Banco de dados relacional |
+| JDBC | Integração entre Java e PostgreSQL |
+| DBeaver | Administração e visualização do banco de dados |
+| Visual Studio Code | Ambiente de desenvolvimento |
+| Git | Controle de versões |
+| GitHub | Hospedagem do repositório |
+
+## Estrutura do repositório
+
+O projeto segue a estrutura padrão de organização de aplicações Java com Maven.
+
+```text
+abreus/
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── br/
+│               └── com/
+│                   └── abreus/
+│                       ├── Pessoa.java
+│                       ├── Morador.java
+│                       ├── Colaborador.java
+│                       ├── Conexao.java
+│                       ├── PessoaDAO.java
+│                       ├── MoradorDAO.java
+│                       ├── ColaboradorDAO.java
+│                       ├── App.java
+│                       └── MenuPrincipal.java
+│
+├── pom.xml
+└── README.md
+```
+
+## Como executar
+
+### Aplicativo Java (PII)
+
+**Pré-requisitos:**
+
+- JDK 21 instalado.
+- Apache Maven instalado.
+- PostgreSQL instalado e em execução.
+- Banco de dados `abreusys` criado e configurado.
+
+**Passos para execução:**
+
+1. Clone o repositório do projeto:
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+2. Abra a pasta do projeto no Visual Studio Code.
+
+3. Configure os dados de conexão com o PostgreSQL na classe `Conexao.java`.
+
+4. Abra o terminal na pasta que contém o arquivo `pom.xml`.
+
+5. Execute o comando para compilar o projeto e instalar as dependências:
+
+```bash
+mvn clean install
+```
+
+6. Execute o aplicativo Java pelo comando:
+
+```bash
+mvn exec:java -Dexec.mainClass="br.com.abreus.MenuPrincipal"
+```
+
+## Desenvolvedores
+
+- **Nome:** [Adicionar nome do desenvolvedor]
+- **Curso:** Ciência da Computação
+- **Ano:** 2026
+
