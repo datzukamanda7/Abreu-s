@@ -115,7 +115,7 @@ abreus/
 1. Clone o repositório do projeto:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/datzukamanda7/Abreu-s
 ```
 
 2. Abra a pasta do projeto no Visual Studio Code.
