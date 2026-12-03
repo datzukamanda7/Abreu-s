@@ -138,7 +138,7 @@ mvn exec:java -Dexec.mainClass="br.com.abreus.MenuPrincipal"
 
 ## Desenvolvedores
 
-- **Nome:** [Adicionar nome do desenvolvedor]
+- **Nome:** Amanda Cristina Datzuk de Abreu
 - **Curso:** Ciência da Computação
 - **Ano:** 2026
 
